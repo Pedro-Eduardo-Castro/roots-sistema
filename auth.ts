@@ -6,7 +6,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     Credentials({
       credentials: { email: {}, password: {} },
       authorize: async (credentials) => {
-        // LOGIN FIXO PARA TESTE: admin@igreja.com / 123456
         if (credentials.email === "admin@igreja.com" && credentials.password === "@Sara2026") {
           return { id: "1", name: "Administrador", email: "admin@igreja.com" }
         }
