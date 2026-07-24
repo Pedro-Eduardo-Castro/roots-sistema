@@ -6,8 +6,17 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     Credentials({
       credentials: { email: {}, password: {} },
       authorize: async (credentials) => {
-        if (credentials.email === "admin@igreja.com" && credentials.password === "@Sara2026") {
-          return { id: "1", name: "Administrador", email: "admin@igreja.com" }
+        if (
+          credentials.email === process.env.ADMIN_EMAIL &&
+          credentials.password === process.env.ADMIN_PASSWORD
+        ) {
+          return { id: "1", name: "Administrador", email: process.env.ADMIN_EMAIL }
+        }
+        if (
+          credentials.email === process.env.TEST_EMAIL &&
+          credentials.password === process.env.TEST_PASSWORD
+        ) {
+          return { id: "2", name: "Visitante Teste", email: process.env.TEST_EMAIL }
         }
         return null
       },
